@@ -1,0 +1,51 @@
+{
+ "couleurs": {
+  "fond": null,
+  "carte": "#FFFFFF",
+  "texte_carte": "#FF0000",
+  "accent": "#FF0000",
+  "sous_titres": "#FFFFFF",
+  "mot_actif": "#FFFFFF"
+ },
+ "polices": {
+  "titre": "DM Sans Reel ExtraBold",
+  "sous_titres": "Outfit Reel SemiBold"
+ },
+ "majuscules": false,
+ "format": "4:5",
+ "position_video": 470,
+ "taille_sous_titres": 76,
+ "hauteur_sous_titres": 0.79,
+ "signature": null,
+ "taille_max_mo": 19,
+ "arrondi": 56,
+ "carte_png": {
+  "taille": 82,
+  "rayon": 48,
+  "rotation": 0,
+  "chevauchement": -20,
+  "ombre": "#B80000",
+  "fichier_police": "DMSansReelExtraBold.ttf",
+  "style": "pastilles",
+  "couleurs_lignes": [
+   [
+    null,
+    "#FFFFFF"
+   ],
+   [
+    null,
+    "#FFFFFF"
+   ]
+  ],
+  "decalage": 0,
+  "ombre_texte": [
+   0,
+   0,
+   0,
+   110
+  ]
+ },
+ "sous_titres_boite": "#FF0000",
+ "mot_actif_style": "souligne",
+ "mouvement": true
+}
