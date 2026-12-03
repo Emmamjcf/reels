@@ -9,18 +9,18 @@
  },
  "polices": {
   "titre": "DM Sans Reel ExtraBold",
-  "sous_titres": "Outfit Reel SemiBold"
+  "sous_titres": "Baloo 2 Reel Bold"
  },
  "majuscules": false,
  "format": "4:5",
  "position_video": 285,
- "taille_sous_titres": 76,
+ "taille_sous_titres": 118,
  "hauteur_sous_titres": 0.79,
  "signature": null,
  "taille_max_mo": 19,
  "arrondi": 56,
  "carte_png": {
-  "taille": 82,
+  "taille": 94,
   "rayon": 48,
   "rotation": 0,
   "chevauchement": -20,
@@ -45,7 +45,11 @@
    110
   ]
  },
- "sous_titres_boite": "#FF0000",
+ "sous_titres_boite": "#000000",
  "mot_actif_style": "souligne",
- "mouvement": true
+ "mouvement": true,
+ "sous_titres_boite_alpha": "70",
+ "sous_titres_forme": "contour",
+ "sous_titres_contour": 0,
+ "sous_titres_ombre": 3
 }

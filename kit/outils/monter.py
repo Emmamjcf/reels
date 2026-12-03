@@ -77,6 +77,15 @@ def ajuster_coupes(morceaux, mots):
             fin = min(fin, max(t1 + 0.05, suivants[0] - 0.02))
         debut = max(0.0, t0 - 0.12)
         res.append((debut, fin, opts))
+    # Morceaux qui se suivent dans la source (changement de cadrage sans coupe) :
+    # raccord exact, sans recouvrement, pour ne pas répéter de son.
+    for k in range(1, len(res)):
+        d0, f0, o0 = res[k - 1]
+        d1, f1, o1 = res[k]
+        if d1 < f0 and d1 > d0:
+            r = max(d0, min(f0, d1 + 0.12))
+            res[k - 1] = (d0, r, o0)
+            res[k] = (r, f1, o1)
     return res
 
 
@@ -132,8 +141,8 @@ def construire_ass(plan, charte, mots_reel, duree, chemin):
             p_titre, ass_couleur(texte_carte), ass_couleur(texte_carte), ass_couleur(carte), ass_couleur(carte)),
         "Style: CarteLisere,%s,88,%s,%s,%s,%s,0,0,0,0,100,100,0,0,3,%d,0,8,70,70,130,1" % (
             p_titre, "&HFF000000", "&HFF000000", ass_couleur((charte.get("lisere_carte") or carte)), ass_couleur((charte.get("lisere_carte") or carte)), 28 + 9),
-        ("Style: ST,%s,%d,%s,%s,%s,%s,0,0,0,0,100,100,1,0,3,16,0,5,60,60,0,1" % (
-            p_st, taille_st, ass_couleur(st), ass_couleur(st), ass_couleur(charte["sous_titres_boite"]), ass_couleur(charte["sous_titres_boite"])))
+        ("Style: ST,%s,%d,%s,%s,%s,%s,0,0,0,0,100,100,1,0,%d,%d,%d,5,60,60,0,1" % (
+            p_st, taille_st, ass_couleur(st), ass_couleur(st), ass_couleur(charte["sous_titres_boite"], charte.get("sous_titres_boite_alpha", "00")), ass_couleur(charte["sous_titres_boite"], charte.get("sous_titres_boite_alpha", "00")), 1 if charte.get("sous_titres_forme") == "contour" else (4 if charte.get("sous_titres_boite_alpha", "00") != "00" else 3), int(charte.get("sous_titres_contour", 16)), int(charte.get("sous_titres_ombre", 0))))
         if charte.get("sous_titres_boite") else
         ("Style: ST,%s,%d,%s,%s,%s,%s,0,0,0,0,100,100,1,0,1,7,3,5,60,60,0,1" % (
             p_st, taille_st, ass_couleur(st), ass_couleur(st), ass_couleur("#000000"), ass_couleur("#000000", "80"))),
